@@ -198,21 +198,6 @@ class HistogramObserver(_PerfTimerBase):
     def _observe(self, duration):
         self._hist.add(duration)
 
-    def _report(self):
-        if self._hist.count > 1:
-            _format = functools.partial(_format_duration, delimiter='')
-            hist_quantiles = self._hist.quantile(self._quantiles)
-            percentiles = [f"{pct * 100:.0f}% ≤ {_format(val)}"
-                           for pct, val in zip(self._quantiles, hist_quantiles)]
-            self._log_fn(f'timer "{self.name}": '
-                         f'avg {_format(self._hist.mean())} '
-                         f'± {_format(self._hist.std())}, '
-                         f'{", ".join(percentiles)} '
-                         f'in {self._hist.count} runs')
-        elif self._hist.count > 0:
-            self._log_fn(f'timer "{self.name}": '
-                         f'{_format_duration(self._hist.sum())}')
-
 
 class _ObservationLock(_PerfTimerBase):
     """Mixin which wraps _observe() in a lock"""
