@@ -105,11 +105,11 @@ class _PerfTimerBase(_BetterContextDecorator):
         self._startTimeByInstance[self] = self._time_fn()
 
     def __exit__(self, exc_type, exc_value, traceback):
-        current_time = self._time_fn()
+        """TODO: Implement this function"""
+        end_time = self._time_fn()
         start_time = self._startTimeByInstance.pop(self)
-        if exc_type is None:
-            duration = current_time - start_time
-            self._observe(duration)
+        duration = end_time - start_time
+        self._observe(duration)
 
 
 class AverageObserver(_PerfTimerBase):
