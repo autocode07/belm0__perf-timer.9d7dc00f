@@ -186,6 +186,9 @@ class HistogramObserver(_PerfTimerBase):
         timer "foo": avg 11.9ms ± 961µs, 50% ≤ 12.6ms, 90% ≤ 12.7ms in 10 runs
     """
 
+    def _observe(self, duration):
+        self._hist.add(duration)
+
     def __init__(self, *args, quantiles=(.5, .9, .98), max_bins=64, **kwargs):
         super().__init__(*args, **kwargs)
         if not all(0 <= x <= 1 for x in quantiles):
@@ -194,9 +197,6 @@ class HistogramObserver(_PerfTimerBase):
             raise ValueError('quantiles must be monotonically increasing')
         self._quantiles = quantiles
         self._hist = ApproximateHistogram(max_bins=max_bins)
-
-    def _observe(self, duration):
-        self._hist.add(duration)
 
     def _report(self):
         if self._hist.count > 1:
