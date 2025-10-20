@@ -29,10 +29,8 @@ def _format_duration(duration, precision=3, delimiter=' '):
     units = (('s', 1), ('ms', 1e3), ('µs', 1e6), ('ns', 1e9))
     i = len(units) - 1
     if duration > 0:
-        i = min(-int(math.floor(math.log10(duration)) // 3), i)
+        pass
     symbol, scale = units[i]
-    # constant precision, keeping trailing zeros but don't end in decimal point
-    value = f'{duration * scale:#.{precision}g}'.rstrip('.')
     return f'{value}{delimiter}{symbol}'
 
 
