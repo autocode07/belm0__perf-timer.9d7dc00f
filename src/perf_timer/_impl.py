@@ -179,7 +179,7 @@ class StdDevObserver(_PerfTimerBase):
                          f'{_format_duration(self._mean)}')
 
 
-class HistogramObserver(_PerfTimerBase):
+class HistogramObserver():
     """Mixin which outputs mean, standard deviation, and percentiles
 
     output synopsis:
